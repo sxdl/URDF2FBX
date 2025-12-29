@@ -36,7 +36,7 @@ usage: urdf2fbx.py
 ## 依赖
 
 - Python3.x (推荐python3.10)
-- [bpy](https://pypi.org/project/bpy/)  (Blender的python接口, 推荐4.0以上)
+- [bpy](https://pypi.org/project/bpy/)  (Blender的python接口, 推荐4.0以上，linux下载whl安装 https://download.blender.org/pypi/bpy/)
 - [urdf_parser_py](https://github.com/ros/urdf_parser_py) (URDF模型解析库)
 
 

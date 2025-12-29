@@ -451,6 +451,13 @@ class RobotBuilder:
 
         # Apply 0.01 scale
         # object.scale *= 100
+        # Blender can't apply transforms to objects that share the same mesh data
+        # (multi-user datablocks). URDFs that reuse the same mesh file across links
+        # can trigger this, so make sure the object and its mesh data are single-user
+        # before applying scale.
+        bpy.ops.object.make_single_user(
+            object=True, obdata=True, material=False,
+            animation=False, obdata_animation=False)
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         # object.scale /= 100
 
