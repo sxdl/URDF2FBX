@@ -31,6 +31,27 @@ usage: urdf2fbx.py
   ]
 ```
 
+### 批量转换（G1 示例）
+
+仓库内提供了一个批处理脚本 `batch_urdf2fbx.py`，用于按文件名模式批量将 URDF 转成同名 FBX（输出在 URDF 同目录下）。
+
+例如批量转换：
+
+- `g1_29dof_with_hand.urdf`
+- `g1_29dof_lock_waist*.urdf`
+
+```bash
+batch_urdf2fbx.py \
+  --urdf-dir ./g1_description \
+  --pattern 'g1_29dof_with_hand.urdf' \
+  --pattern 'g1_29dof_lock_waist*.urdf' \
+  --scale-unit 0.01 \
+  --rename-materials \
+  --merge-duplicate-materials
+```
+
+只想查看将要执行的命令（不实际导出）可以加 `--dry-run`。
+
 
 
 ## 依赖
@@ -38,6 +59,22 @@ usage: urdf2fbx.py
 - Python3.x (推荐python3.10)
 - [bpy](https://pypi.org/project/bpy/)  (Blender的python接口, 推荐4.0以上，linux下载whl安装 https://download.blender.org/pypi/bpy/)
 - [urdf_parser_py](https://github.com/ros/urdf_parser_py) (URDF模型解析库)
+
+### 使用 uv 快速安装（推荐）
+
+如果你使用 [uv](https://github.com/astral-sh/uv) 管理 Python 环境，可按下面步骤快速完成安装（Python 3.10）：
+
+```bash
+uv venv -p python3.10 .venv
+uv pip install urdf_parser_py
+uv pip install ./bpy-4.0.0-cp310-cp310-manylinux_2_28_x86_64.whl
+```
+
+安装完成后可以用以下命令验证：
+
+```bash
+./.venv/bin/python -c "import bpy; import urdf_parser_py; print('ok')"
+```
 
 
 ## 说明
